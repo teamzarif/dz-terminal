@@ -26,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          token: ${{ secrets.WORKFLOW_PAT || github.token }}
 
       - name: Verify DZ_Terminal.zip exists in repo root
         id: check_zip
@@ -63,6 +64,8 @@ jobs:
 
       - name: Commit and push extracted files and zip removal
         shell: bash
+        env:
+          WORKFLOW_PAT: ${{ secrets.WORKFLOW_PAT }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -73,6 +76,14 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
+          fi
+
+          workflow_changes="$(git diff --cached --name-only -- .github/workflows)"
+          if [ -n "$workflow_changes" ] && [ -z "$WORKFLOW_PAT" ]; then
+            echo "::error::The archive adds or changes GitHub Actions workflow files:"
+            echo "$workflow_changes"
+            echo "::error::Add a fine-grained PAT as repository secret WORKFLOW_PAT with Contents: write and Actions: write, or a classic PAT with repo/workflow scope."
+            exit 1
           fi
 
           if [ "${{ inputs.delete_zip }}" = "true" ]; then
