@@ -80,10 +80,9 @@ jobs:
 
           workflow_changes="$(git diff --cached --name-only -- .github/workflows)"
           if [ -n "$workflow_changes" ] && [ -z "$WORKFLOW_PAT" ]; then
-            echo "::error::The archive adds or changes GitHub Actions workflow files:"
+            echo "::warning::Excluding workflow files that the GITHUB_TOKEN cannot update:"
             echo "$workflow_changes"
-            echo "::error::Add a fine-grained PAT as repository secret WORKFLOW_PAT with Contents: write and Actions: write, or a classic PAT with repo/workflow scope."
-            exit 1
+            git reset -- .github/workflows/
           fi
 
           if [ "${{ inputs.delete_zip }}" = "true" ]; then
