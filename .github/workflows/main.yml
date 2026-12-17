@@ -16,14 +16,14 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          if [ ! -f "DZ Terminal.zip" ]; then
+          if [ ! -f "DZ_Terminal.zip" ]; then
             echo "ERROR: ZIP file not found!"
             exit 1
           fi
 
-          unzip -o DZ Terminal.zip -d .
+          unzip -o DZ_Terminal.zip -d .
 
-          rm -f t122-deploy.zip
+          rm -f DZ_Terminal.zip
 
       - name: Commit Extracted Files
         run: |
@@ -31,6 +31,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -A
-          git commit -m "Extract DZ Terminal.zip to repository root" || echo "No changes"
+          git commit -m "Extract DZ_Terminal.zip to repository root" || echo "No changes"
 
           git push
