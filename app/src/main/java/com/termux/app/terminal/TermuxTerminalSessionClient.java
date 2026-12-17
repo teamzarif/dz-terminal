@@ -251,7 +251,7 @@ public class TermuxTerminalSessionClient extends TermuxTerminalSessionClientBase
                 new AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).build()).build();
 
-            mBellSoundId = mBellSoundPool.load(mActivity, R.raw.bell, 1);
+            mBellSoundId = mBellSoundPool.load(mActivity, com.termux.shared.R.raw.bell, 1);
         }
 
         return mBellSoundPool;

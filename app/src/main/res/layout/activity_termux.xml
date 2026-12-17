@@ -35,10 +35,10 @@
 
             <LinearLayout
                 android:id="@+id/left_drawer"
-                android:layout_width="240dp"
+                android:layout_width="280dp"
                 android:layout_height="match_parent"
                 android:layout_gravity="start"
-                android:background="@android:color/white"
+                android:background="@color/terminal_surface_dark"
                 android:choiceMode="singleChoice"
                 android:divider="@android:color/transparent"
                 android:dividerHeight="0dp"
@@ -48,15 +48,35 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="20dp"
+                    android:paddingBottom="12dp"
                     android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="SESSIONS"
+                        android:textColor="#38bdf8"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1" />
                     <ImageButton
                         android:id="@+id/settings_button"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:src="@drawable/ic_settings"
-                        android:background="@null"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/action_open_settings" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1e293b"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginBottom="8dp" />
 
                 <ListView
                     android:id="@+id/terminal_sessions_list"
@@ -65,28 +85,38 @@
                     android:layout_gravity="top"
                     android:layout_weight="1"
                     android:choiceMode="singleChoice"
+                    android:divider="@null"
+                    android:dividerHeight="0dp"
                     android:longClickable="true" />
 
                 <LinearLayout
-                    style="?android:attr/buttonBarStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:background="#0f172a"
                     android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/toggle_keyboard_button"
-                        style="?android:attr/buttonBarButtonStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
                         android:layout_weight="1"
+                        android:layout_marginRight="4dp"
+                        android:backgroundTint="#1e293b"
+                        android:textColor="#f8fafc"
+                        android:textSize="13sp"
                         android:text="@string/action_toggle_soft_keyboard" />
 
                     <Button
                         android:id="@+id/new_session_button"
-                        style="?android:attr/buttonBarButtonStyle"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
                         android:layout_weight="1"
+                        android:layout_marginLeft="4dp"
+                        android:backgroundTint="#38bdf8"
+                        android:textColor="#0f172a"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
                         android:text="@string/action_new_session" />
                 </LinearLayout>
             </LinearLayout>

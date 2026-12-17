@@ -189,7 +189,7 @@ public class CrashUtils {
         builder.setShowWhen(true);
 
         // Set notification icon
-        builder.setSmallIcon(R.drawable.ic_error_notification);
+        builder.setSmallIcon(com.termux.shared.R.drawable.ic_error_notification);
 
         // Set background color for small notification icon
         builder.setColor(0xFF607D8B);

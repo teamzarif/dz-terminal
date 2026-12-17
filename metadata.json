@@ -1,0 +1,6 @@
+{
+  "name": "DZ Terminal",
+  "description": "Termux fork terminal app",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
